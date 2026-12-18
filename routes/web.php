@@ -1,19 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\TicketController;
-use App\Http\Controllers\TicketReplyController;
-use App\Http\Controllers\AdminRoleController;
-use App\Http\Controllers\AdminDepartmentController;
-use App\Http\Controllers\AdminUserRoleController;
-use App\Http\Controllers\DepartmentCategoryController;
-use App\Http\Controllers\DepartmentTicketController;
+use App\Http\Controllers\Tickets\TicketController;
+use App\Http\Controllers\Tickets\TicketReplyController;
+use App\Http\Controllers\Admin\RoleController as AdminRoleController;
+use App\Http\Controllers\Admin\DepartmentController as AdminDepartmentController;
+use App\Http\Controllers\Admin\UserRoleController as AdminUserRoleController;
+use App\Http\Controllers\Departments\CategoryController as DepartmentCategoryController;
+use App\Http\Controllers\Departments\DepartmentTicketController;
+use Illuminate\Http\Request;
 
-Route::view('/', 'welcome')->name('home');
+// Root landing page
+Route::get('/', function (Request $request) {
+    if ($request->user()) {
+        return match ($request->user()->role?->name) {
+            'admin' => redirect()->route('admin.departments.index'),
+            'department_owner' => redirect()->route('department.tickets.index'),
+            default => redirect()->route('tickets.index'),
+        };
+    }
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
-});
+    return view('welcome');
+})->name('home');
 
 
 // -----------------------------------------------------------------------------
