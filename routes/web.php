@@ -23,6 +23,9 @@ Route::get('/', function (Request $request) {
     return view('welcome');
 })->name('home');
 
+Route::get('/dashboard', function () {
+    return redirect()->route('home');
+})->middleware(['auth'])->name('dashboard');
 
 // -----------------------------------------------------------------------------
 // 1. TICKETS (Authenticated Users)

@@ -19,12 +19,12 @@ class RoleController extends Controller
     {
         $roles = Role::withCount('users')->latest()->get();
 
-        return view('admin.roles.index', compact('roles'));
+        return view('pages.admin.roles.index', compact('roles'));
     }
 
     public function create()
     {
-        return view('admin.roles.create');
+        return view('pages.admin.roles.create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -39,13 +39,13 @@ class RoleController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.roles.index')
+            ->route('pages.admin.roles.index')
             ->with('success', 'Role created successfully.');
     }
 
     public function edit(Role $role)
     {
-        return view('admin.roles.edit', compact('role'));
+        return view('pages.admin.roles.edit', compact('role'));
     }
 
     public function update(Request $request, Role $role): RedirectResponse
@@ -75,7 +75,7 @@ class RoleController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.roles.index')
+            ->route('pages.admin.roles.index')
             ->with('success', 'Role updated successfully.');
     }
 
@@ -92,7 +92,7 @@ class RoleController extends Controller
         $role->delete();
 
         return redirect()
-            ->route('admin.roles.index')
+            ->route('pages.admin.roles.index')
             ->with('success', 'Role deleted successfully.');
     }
 

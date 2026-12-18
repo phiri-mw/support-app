@@ -20,7 +20,7 @@ class DepartmentController extends Controller
             ->latest()
             ->get();
 
-        return view('admin.departments.index', compact('departments'));
+        return view('pages.admin.departments.index', compact('departments'));
     }
 
     public function create()
@@ -31,7 +31,7 @@ class DepartmentController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('admin.departments.create', compact('eligibleOwners'));
+        return view('pages.admin.departments.create', compact('eligibleOwners'));
     }
     public function store(Request $request): RedirectResponse
     {
@@ -57,7 +57,7 @@ class DepartmentController extends Controller
             ]);
         });
         return redirect()
-            ->route('admin.departments.index')
+            ->route('pages.admin.departments.index')
             ->with('success', 'Department created and owner assigned.');
     }
 
@@ -72,7 +72,7 @@ class DepartmentController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('admin.departments.edit', compact('department', 'eligibleOwners'));
+        return view('pages.admin.departments.edit', compact('department', 'eligibleOwners'));
     }
 
     public function update(Request $request, Department $department): RedirectResponse
@@ -117,7 +117,7 @@ class DepartmentController extends Controller
         });
 
         return redirect()
-            ->route('admin.departments.index')
+            ->route('pages.admin.departments.index')
             ->with('success', 'Department updated successfully.');
     }
 
@@ -139,7 +139,7 @@ class DepartmentController extends Controller
             ]);
         });
         return redirect()
-            ->route('admin.departments.index')
+            ->route('pages.admin.departments.index')
             ->with('success', 'Department deleted and owner reverted to user role.');
     }
 }

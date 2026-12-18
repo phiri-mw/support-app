@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use App\Models\Role;
+use Illuminate\Support\Facades\Schema;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        if (Schema::hasTable('roles')) {
+            $coreRoles = [
+                ['name' => 'user', 'description' => 'Standard user who submits support tickets'],
+                ['name' => 'department_owner', 'description' => 'Manages a department, its categories, and incoming tickets'],
+                ['name' => 'admin', 'description' => 'Full system administrator'],
+            ];
+
+            foreach ($coreRoles as $role) {
+                Role::firstOrCreate(['name' => $role['name']], $role);
+            }
+        }
     }
 
     /**

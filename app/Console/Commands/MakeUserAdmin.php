@@ -17,7 +17,7 @@ class MakeUserAdmin extends Command
      */
     public function handle(): int
     {
-        $adminRole = Role::where('name', 'admin')->first();
+         $adminRole = Role::where('name', 'admin')->first();
 
         if (! $adminRole) {
             $this->error('Admin role not found. Run: php artisan db:seed --class=RoleSeeder');

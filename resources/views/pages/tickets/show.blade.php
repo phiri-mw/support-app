@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.bootstrap')
 
 @section('title', 'Ticket ' . $ticket->ticket_number)
 
@@ -16,7 +16,6 @@
 
 <div class="row g-4">
     <div class="col-lg-8">
-        {{-- Original Ticket Message --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white d-flex justify-content-between align-items-center">
                 <span class="fw-semibold">Initial Request</span>
@@ -33,7 +32,6 @@
             </div>
         </div>
 
-        {{-- Conversation Thread --}}
         <h5 class="h6 text-uppercase text-muted mb-3">Replies ({{ $ticket->replies->count() }})</h5>
 
         @forelse($ticket->replies as $reply)
@@ -63,7 +61,6 @@
             <p class="text-muted small mb-4">No replies yet. A department representative will respond shortly.</p>
         @endforelse
 
-        {{-- Reply Form --}}
         @if($ticket->status !== 'closed')
             <div class="card shadow-sm mt-4">
                 <div class="card-header bg-white fw-semibold">Post a Reply</div>
@@ -96,7 +93,6 @@
         @endif
     </div>
 
-    {{-- Ticket Metadata Sidebar --}}
     <div class="col-lg-4">
         <div class="card shadow-sm">
             <div class="card-header bg-white fw-semibold">Ticket Details</div>

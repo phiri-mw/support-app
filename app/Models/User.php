@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Models\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,10 +16,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
-use app\Models\Role;
-use app\Models\Department;
-use app\Models\Ticket;
-use app\Models\TicketReply;
+use App\Models\Department;
+use App\Models\Ticket;
+use App\Models\TicketReply;
 
 /**
  * @property int $id
@@ -67,11 +68,14 @@ class User extends Authenticatable implements MustVerifyEmail
      protected static function booted(): void
     {
         // Guarantee default 'user' role upon creation if none is provided
-        static::creating(function (User $user) {
-            if (empty($user->role_id)) {
-                $defaultRole = Role::where('name', 'user')->first();
-                $user->role_id = $defaultRole ? $defaultRole->id : 1;
-            }
+       static::creating(function (User $user) {
+        if (empty($user->role_id)) {
+            // Make the very first user in the database an admin; everyone else gets 'user'
+            $roleName = User::count() === 0 ? 'admin' : 'user';
+            $role = Role::where('name', $roleName)->first();
+
+            $user->role_id = $role ? $role->id : ($roleName === 'admin' ? 3 : 1);
+        }
         });
     }
 

@@ -45,14 +45,14 @@ class CategoryController extends Controller
             ->latest()
             ->get();
 
-        return view('departments.categories.index', compact('department', 'categories'));
+        return view('pages.department.categories.index', compact('department', 'categories'));
     }
 
     public function create(Request $request)
     {
         $department = $this->getUserDepartment($request);
 
-        return view('departments.categories.create', compact('department'));
+        return view('pages.department.categories.create', compact('department'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -76,7 +76,7 @@ class CategoryController extends Controller
         ]);
 
         return redirect()
-            ->route('department.categories.index')
+            ->route('pages.department.categories.index')
             ->with('success', 'Category created successfully.');
     }
 
@@ -85,7 +85,7 @@ class CategoryController extends Controller
         $department = $this->getUserDepartment($request);
         $this->authorizeCategoryOwnership($department, $category);
 
-        return view('departments.categories.edit', compact('department', 'category'));
+        return view('pages.department.categories.edit', compact('department', 'category'));
     }
 
     public function update(Request $request, Category $category): RedirectResponse
@@ -111,7 +111,7 @@ class CategoryController extends Controller
         ]);
 
         return redirect()
-            ->route('department.categories.index')
+            ->route('pages.department.categories.index')
             ->with('success', 'Category updated successfully.');
     }
 
@@ -142,7 +142,7 @@ class CategoryController extends Controller
         $category->delete();
 
         return redirect()
-            ->route('department.categories.index')
+            ->route('pages.department.categories.index')
             ->with('success', 'Category deleted successfully.');
     }
 }

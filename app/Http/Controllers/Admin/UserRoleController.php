@@ -26,7 +26,7 @@ class UserRoleController extends Controller
 
         $roles = Role::orderBy('name')->get();
 
-        return view('admin.users.index', compact('users', 'roles'));
+        return view('pages.admin.users.index', compact('users', 'roles'));
     }
 
     public function update(Request $request, User $user): RedirectResponse

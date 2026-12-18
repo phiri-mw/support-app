@@ -38,7 +38,7 @@ class TicketController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('tickets.index', compact('tickets'));
+        return view('pages.tickets.index', compact('tickets'));
     }
 
     public function create()
@@ -49,7 +49,7 @@ class TicketController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('tickets.create', compact('departments'));
+        return view('pages.tickets.create', compact('departments'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -85,16 +85,15 @@ class TicketController extends Controller
         ]);
 
         return redirect()
-            ->route('tickets.show', $ticket)
+            ->route('pages.tickets.show', compact('ticket'))
             ->with('success', "Ticket {$ticket->ticket_number} submitted successfully.");
     }
-
     public function show(Request $request, Ticket $ticket)
     {
         $this->authorizeTicketOwner($request, $ticket);
 
         $ticket->load(['category.department', 'replies.user.role']);
 
-        return view('tickets.show', compact('ticket'));
+        return view('pages.tickets.show', compact('ticket'));
     }
 }

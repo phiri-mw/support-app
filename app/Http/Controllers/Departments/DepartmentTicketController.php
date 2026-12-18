@@ -56,7 +56,7 @@ class DepartmentTicketController extends Controller
 
         $categories = $department->categories()->orderBy('title')->get();
 
-        return view('departments.tickets.index', compact('department', 'tickets', 'categories'));
+        return view('pages.departments.tickets.index', compact('department', 'tickets', 'categories'));
     }
 
     public function show(Request $request, Ticket $ticket)
@@ -65,7 +65,7 @@ class DepartmentTicketController extends Controller
         $ticket->load(['category', 'user', 'replies.user.role']);
         $this->authorizeTicketAccess($department, $ticket);
 
-        return view('departments.tickets.show', compact('department', 'ticket'));
+        return view('pages.departments.tickets.show', compact('department', 'ticket'));
     }
 
     public function updateStatus(Request $request, Ticket $ticket): RedirectResponse
