@@ -40,33 +40,34 @@ A Laravel help desk and query tracking application built with **PostgreSQL** and
    git clone https://github.com/phiri-mw/support-app.git
    cd support-app
 
-2. **Install PHP and JavaScript dependencies*
-   '''bash
+2. **Install PHP and JavaScript dependencies**
+   ```bash
    composer install
    npm install
 
 3. **Configure environment variables**
-   '''bash
+   ```bash
    cp .env.example .env
    php artisan key:generate
+   ```
+    **Open .env and configure your Database connection e.g.**
+   ```bash
+            DB_CONNECTION=pgsql
+            DB_HOST=127.0.0.1
+            DB_PORT=5432
+            DB_DATABASE=your_database_name
+            DB_USERNAME=your_username
+            DB_PASSWORD=your_password
+     ```
 
-*Open .env and configure your Database connection**eg:***
-   '''bash
-      DB_CONNECTION=pgsql
-      DB_HOST=127.0.0.1
-      DB_PORT=5432
-      DB_DATABASE=your_database_name
-      DB_USERNAME=your_username
-      DB_PASSWORD=your_password
-
-4. **Run database migrations and link storage**
-   '''bash
+5. **Run database migrations and link storage**
+    ```
    php artisan migrate
    php artisan storage:link
 
 
-5. **Build frontend assets and start the server**
-   '''bash
+6. **Build frontend assets and start the server**
+    ```
    npm run build
    php artisan serve
 *Visit http://127.0.0.1:8000 in your browser.*
@@ -76,14 +77,17 @@ A Laravel help desk and query tracking application built with **PostgreSQL** and
 Register the first user account through the browser registration page. The application automatically initializes core roles on boot and assigns the admin role to the very first registered user.
 
 ## Core Database Schema
-Table,Description & Key Columns
-roles,"Adjustable system roles (id, name, description)."
-users,"Registered accounts linked to a role (id, role_id, name, email, password)."
-departments,"Organizational units managed by an assigned owner (id, name, description, user_id)."
-categories,"Department-owned query categories (id, department_id, title, is_active)."
-tickets,"Support requests (id, ticket_number, user_id, category_id, email, phone_number, subject, description, attachment, priority, status)."
-ticket_replies,"Threaded conversation messages and attachments (id, ticket_id, user_id, message, attachment)."
+## Core Database Schema
+
+| Table | Description & Key Columns |
+| :--- | :--- |
+| **`roles`** | Adjustable system roles (`id`, `name`, `description`). |
+| **`users`** | Registered accounts linked to a role (`id`, `role_id`, `name`, `email`, `password`). |
+| **`departments`** | Organizational units managed by an assigned owner (`id`, `name`, `description`, `user_id`). |
+| **`categories`** | Department-owned query categories (`id`, `department_id`, `title`, `is_active`). |
+| **`tickets`** | Support requests (`id`, `ticket_number`, `user_id`, `category_id`, `email`, `phone_number`, `subject`, `description`, `attachment`, `priority`, `status`). |
+| **`ticket_replies`** | Threaded conversation messages and attachments (`id`, `ticket_id`, `user_id`, `message`, `attachment`). |
 
 ## Running Tests
-   '''bash
+   ```bash
    php artisan test
