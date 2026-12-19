@@ -1,26 +1,26 @@
-# Support App — Help Desk & Request Query System
+# Support App — Department-Based Help Desk & Ticket System
 
-A Laravel-based help desk application built to receive, track, assign, and resolve customer support queries and service requests.
+A Laravel help desk and query tracking application built with **PostgreSQL** and **Bootstrap 5**. Users submit support tickets routed directly to specific departments via department-managed query categories, while department owners and system administrators manage queues, categories, and dynamic roles.
 
 ---
 
 ## Features
 
-* **Query Submission Portal:** Clean interface for users/guests to submit support tickets with categories, priority levels, and descriptions.
-* **Ticket Tracking & Statuses:** Track requests through `Open`, `In Progress`, `Waiting on Customer`, `Resolved`, and `Closed` stages.
-* **Threaded Conversations:** Real-time reply threads between requesters and support agents, including **internal notes** visible only to staff.
-* **Agent Dashboard & Queue:** Filterable ticket queue allowing agents to claim tickets, update statuses, and prioritize urgent issues.
-* **Role-Based Access Control (RBAC):** Separate permissions for Customers/Requesters, Support Agents, and Administrators.
-* **Email Notifications:** Automated alerts when a ticket is created, updated, or replied to.
+- **Role-Based Access Control (RBAC):** Dynamic `roles` table (`user`, `department_owner`, `admin`, plus custom admin-created roles) with automatic core-role initialization and first-user admin promotion.
+- **Department & Category Management:** Administrators create departments and assign department owners; department owners create, edit, and toggle active query categories scoped strictly to their department.
+- **Department-Routed Ticket Submission:** Users submit tickets with contact email, phone number, department-grouped query category, priority (`low`, `medium`, `high`), description, and optional file attachments (`JPG`, `PNG`, `PDF`, `DOC`, `DOCX`).
+- **Ticket Lifecycle & Threaded Replies:** Track tickets across `open`, `in_progress`, `resolved`, and `closed` statuses with two-way threaded conversations, attachments, automatic status progression on staff reply, and automatic reopening on user follow-up.
+- **Role-Specific Navigation:** Tailored Bootstrap 5 workspace action pills for regular users, department owners, and administrators, paired with a user initials profile menu.
 
 ---
 
 ## Tech Stack
 
-* **Backend:** PHP 8.2+ / Laravel 11+
-* **Database:** MySQL / PostgreSQL / SQLite
-* **Frontend:** Blade / Tailwind CSS *(update with Livewire, Inertia, or React/Vue if used)*
-* **Queue & Mail:** Laravel Queues & Mailables
+| Layer | Technology |
+| :--- | :--- |
+| **Backend** | PHP 8.2+ / Laravel 11+ |
+| **Database** | PostgreSQL |
+| **Frontend** | Laravel Blade, Bootstrap 5, Bootstrap Icons, Vite |
 
 ---
 
@@ -28,58 +28,62 @@ A Laravel-based help desk application built to receive, track, assign, and resol
 
 ### Prerequisites
 
-* PHP >= 8.2
-* Composer
-* Node.js & NPM
-* MySQL, PostgreSQL, or SQLite
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- PostgreSQL
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone  https://github.com/phiri-mw/help-desk.git
+   git clone https://github.com/phiri-mw/support-app.git
    cd support-app
-   ```
 
-2. **Install PHP and JavaScript dependencies**
-   ```bash
+2. **Install PHP and JavaScript dependencies*
+   '''bash
    composer install
    npm install
-   ```
 
 3. **Configure environment variables**
-   ```bash
+   '''bash
    cp .env.example .env
    php artisan key:generate
-   ```
-   Open `.env` and configure your database (`DB_*`) and mail (`MAIL_*`) credentials.
+
+*Open .env and configure your Database connection**eg:***
+   '''bash
+      DB_CONNECTION=pgsql
+      DB_HOST=127.0.0.1
+      DB_PORT=5432
+      DB_DATABASE=your_database_name
+      DB_USERNAME=your_username
+      DB_PASSWORD=your_password
+
+4. **Run database migrations and link storage**
+   '''bash
+   php artisan migrate
+   php artisan storage:link
 
 
-6. **Start the development servers**
-   ```bash
-   npm run dev
+5. **Build frontend assets and start the server**
+   '''bash
+   npm run build
    php artisan serve
-   ```
-   Visit `http://127.0.0.1:8000` in your browser.
+*Visit http://127.0.0.1:8000 in your browser.*
 
----
+6. **Create your Admin account**
+
+Register the first user account through the browser registration page. The application automatically initializes core roles on boot and assigns the admin role to the very first registered user.
 
 ## Core Database Schema
-
-* **`users`** — Stores customers, support agents, and admins (`role`).
-* **`tickets`** — Stores incoming queries (`reference_code`, `subject`, `description`, `status`, `priority`, `user_id`, `assigned_to`).
-* **`ticket_replies`** — Stores conversation messages and staff-only internal notes (`ticket_id`, `user_id`, `body`, `is_internal_note`).
-
----
+Table,Description & Key Columns
+roles,"Adjustable system roles (id, name, description)."
+users,"Registered accounts linked to a role (id, role_id, name, email, password)."
+departments,"Organizational units managed by an assigned owner (id, name, description, user_id)."
+categories,"Department-owned query categories (id, department_id, title, is_active)."
+tickets,"Support requests (id, ticket_number, user_id, category_id, email, phone_number, subject, description, attachment, priority, status)."
+ticket_replies,"Threaded conversation messages and attachments (id, ticket_id, user_id, message, attachment)."
 
 ## Running Tests
-
-```bash
-php artisan test
-```
-
----
-
-## License
-
-This project is open-sourced software licensed under the [MIT license](https://opensource.org).
+   '''bash
+   php artisan test
