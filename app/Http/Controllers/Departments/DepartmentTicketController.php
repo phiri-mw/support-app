@@ -56,7 +56,7 @@ class DepartmentTicketController extends Controller
 
         $categories = $department->categories()->orderBy('title')->get();
 
-        return view('departments.tickets.index', compact('department', 'tickets', 'categories'));
+        return view('pages.departments.tickets.index', compact('department', 'tickets', 'categories'));
     }
 
     public function show(Request $request, Ticket $ticket)
